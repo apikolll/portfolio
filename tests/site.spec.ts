@@ -405,3 +405,18 @@ test("About paragraphs line up in one column", async ({ page }) => {
   expect(lefts.length).toBeGreaterThan(1);
   expect(new Set(lefts).size).toBe(1);
 });
+
+test("every row of projects fills the page width", async ({ page }) => {
+  await page.goto("/");
+  const gaps = await page.locator("#work").evaluate((work) => {
+    const edge = work.getBoundingClientRect().right - parseFloat(getComputedStyle(work).paddingRight);
+    const rows = new Map<number, number>();
+    for (const panel of work.querySelectorAll("h3")) {
+      const { top, right } = panel.getBoundingClientRect();
+      rows.set(Math.round(top), Math.max(rows.get(Math.round(top)) ?? 0, right));
+    }
+    return [...rows.values()].map((right) => Math.abs(edge - right));
+  });
+  expect(gaps.length).toBeGreaterThan(1);
+  for (const gap of gaps) expect(gap).toBeLessThan(1);
+});

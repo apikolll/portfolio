@@ -47,8 +47,8 @@ export default function Home() {
             Selected work
           </h2>
           <p>
-            Four systems, each cut from its own material. Open one to read the problem, the decision
-            and what changed.
+            Each project is cut from its own material. Open one to read the problem, the decision and
+            what changed.
           </p>
         </div>
         <ProjectPanels projects={projects} />

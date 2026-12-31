@@ -52,7 +52,12 @@ function ProjectRow({ projects }: { projects: Project[] }) {
       <MotionConfig reducedMotion="user">
         <m.div
           className={styles.panels}
-          style={{ "--count": projects.length } as React.CSSProperties}
+          style={
+            {
+              "--count": projects.length,
+              "--columns": projects.map((_, index) => `minmax(0, var(--c${index}))`).join(" "),
+            } as React.CSSProperties
+          }
           initial={false}
           animate={columns}
           transition={{ duration: 0.8, ease }}

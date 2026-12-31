@@ -2,9 +2,8 @@
   /* How far each material slides behind its panel, either way, with the scroll. */
   --drift: 45px;
   display: grid;
-  grid-template-columns:
-    minmax(0, var(--c0)) minmax(0, var(--c1, 0fr)) minmax(0, var(--c2, 0fr))
-    minmax(0, var(--c3, 0fr));
+  /* One column for each project. An empty one would still take a gap. */
+  grid-template-columns: var(--columns);
   gap: 0 16px;
 }
 
