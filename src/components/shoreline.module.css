@@ -1,0 +1,22 @@
+/* Ends just inside the dark shore, so its edge never shows. */
+.shoreline {
+  position: absolute;
+  inset: 0 0 calc((1 - var(--horizon)) * 100% + 0.8%);
+  overflow: clip;
+}
+
+.shoreline > * {
+  transform: translateY(calc(var(--sink, 0) * var(--travel)));
+  will-change: transform;
+}
+
+/* Always whole for keyboard users, and still for reduced motion and print. */
+.shoreline > :focus-visible {
+  --travel: 0em !important;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .shoreline > * {
+    --travel: 0em !important;
+  }
+}

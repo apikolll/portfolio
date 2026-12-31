@@ -1,0 +1,50 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#5a2230, #2a1726 46%, var(--ink) 80%);
+}
+
+/* Shown before the first frame, and for good when WebGL is missing. */
+.frame[data-shader="sky"] {
+  --line: calc(var(--horizon, 0.66) * 100%);
+  background: linear-gradient(
+    var(--ink),
+    #6d2f47 calc(var(--line) * 0.45),
+    var(--dawn, #c96d70) calc(var(--line) - 3%),
+    var(--ink) calc(var(--line) - 2%),
+    var(--ink)
+  );
+}
+
+/* In front of the text it colours, which shows through until it is ready. */
+.frame[data-shader="letters"] {
+  z-index: 0;
+  background: none;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .frame[data-shader="letters"] {
+    display: none;
+  }
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}

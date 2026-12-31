@@ -1,0 +1,302 @@
+/* Hero. --horizon is the height of the shoreline, as a share of the scene. */
+
+.hero {
+  position: relative;
+}
+
+.sky {
+  --horizon: 0.66;
+  --glow: 0.25;
+  --veil: 0.9;
+  --lag: 0.6;
+  --dawn: #6b3048; /* dim, so the light headline reads before the sky is drawn */
+  position: relative;
+  isolation: isolate;
+  height: clamp(680px, 100svh, 1080px);
+}
+
+/* Two lines, with the last word on its own. The letters stand just clear of the
+   shore, otherwise it hides the foot of the E and it reads as an F. The second
+   size keeps the top line out of the dark sky under the menu on short, wide
+   screens, where it would be hard to read. */
+.headline {
+  --travel: 1.7em;
+  position: absolute;
+  bottom: calc(2% / (var(--horizon) - 0.008) - 0.018em);
+  left: var(--gutter);
+  font-size: min((100cqi - 2 * var(--gutter)) / 5.82, max(192px, 31.4svh - 20px));
+  line-height: 0.807;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f6e4c8; /* the cream in the blend, until it is drawn */
+}
+
+.headline [data-word]:last-child {
+  display: block;
+}
+
+/* The colour is drawn over the words. Once it has faded in, they step aside, so
+   no dark edge shows around it. High contrast mode keeps the plain words. */
+@media (forced-colors: none) {
+  .headline:has(canvas[data-ready]) [data-word] {
+    color: transparent;
+    transition: color 0s 1.4s;
+  }
+}
+
+.intro {
+  position: absolute;
+  inset: auto var(--gutter) clamp(28px, 5.5svh, 72px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.intro > p {
+  max-width: 840px;
+  font-size: 1.5rem;
+  line-height: 2.125rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  white-space: nowrap;
+}
+
+/* Work */
+
+.work {
+  padding: 112px var(--gutter) 0;
+  /* Links land closer to the heading, so the first project's notes are on screen. */
+  scroll-margin-top: -56px;
+}
+
+.workHead {
+  display: grid;
+  grid-template-columns: 1fr 424px;
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 40px;
+}
+
+.workHead p {
+  padding-bottom: 12px;
+  color: var(--mist);
+}
+
+/* Skills */
+
+.skills {
+  display: grid;
+  grid-template-columns: minmax(280px, 424fr) minmax(0, 872fr);
+  gap: 32px;
+  padding: 176px var(--gutter) 0;
+}
+
+.glass {
+  --horizon: 0.93;
+  --glow: 0.1;
+  --flutes: 14;
+  position: relative;
+  isolation: isolate;
+  min-height: 320px;
+}
+
+.skillsLead {
+  max-width: 640px;
+  padding: 20px 0 32px;
+  font-size: 1.5rem;
+  line-height: 2.125rem;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 168fr 372fr 268fr;
+  gap: 32px;
+  padding: 20px 0;
+  border-top: 1px solid var(--dusk);
+}
+
+.skill:last-child {
+  padding-bottom: 0;
+}
+
+.skill h3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.skill p:nth-of-type(1) {
+  color: var(--mist);
+}
+
+/* About */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 872fr) minmax(280px, 424fr);
+  gap: 32px;
+  align-items: end;
+  padding: 176px var(--gutter) 0;
+}
+
+.aboutText {
+  display: grid;
+  gap: 24px;
+}
+
+/* Until there is a photo, the heading takes the narrow column, as in Skills. */
+.noPortrait {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.noPortrait .aboutText {
+  grid-template-columns: minmax(0, 424fr) minmax(0, 872fr);
+  column-gap: 32px;
+}
+
+.noPortrait h2 {
+  grid-row: 1 / span 3;
+}
+
+.lead {
+  max-width: 800px;
+  font-size: clamp(1.5rem, 2.65cqi, 2.375rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.small {
+  max-width: 640px;
+  color: var(--mist);
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--plum);
+  color: var(--mist);
+}
+
+.portrait img {
+  object-fit: cover;
+}
+
+/* Experience */
+
+.experience {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding: 144px var(--gutter) 72px;
+}
+
+.period {
+  padding-bottom: 8px;
+  font-size: clamp(2.75rem, 3.6cqi, 3.5rem);
+  line-height: 1.1;
+}
+
+.experience h2 {
+  padding-bottom: 4px;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+
+.experience p:last-child {
+  max-width: 380px;
+  padding-top: 4px;
+  color: var(--mist);
+}
+
+@container (max-width: 999px) {
+  .workHead,
+  .skills,
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work {
+    padding-top: 104px;
+  }
+
+  .workHead {
+    gap: 12px;
+  }
+
+  .skills,
+  .about {
+    padding-top: 104px;
+  }
+
+  .glass {
+    order: 1;
+    height: 320px;
+  }
+
+  .noPortrait .aboutText {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .noPortrait h2 {
+    grid-row: auto;
+  }
+
+  .portrait {
+    max-width: 424px;
+    width: 100%;
+  }
+
+  .experience {
+    padding-top: 84px;
+  }
+}
+
+@container (max-width: 759px) {
+  .sky {
+    --horizon: 0.74;
+    --glow: 0.41;
+    --veil: 0.85;
+    height: clamp(560px, 100svh, 844px);
+  }
+
+  /* One word per line. */
+  .headline {
+    --travel: 1.43em;
+    font-size: min((100cqi - 2 * var(--gutter)) / 3.95, 15svh);
+    white-space: normal;
+    width: min-content;
+  }
+
+  .intro {
+    position: static;
+    display: grid;
+    gap: 24px;
+    padding: 0 var(--gutter);
+  }
+
+  .actions {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .skill,
+  .experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill {
+    gap: 4px;
+  }
+
+  .experience {
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+}

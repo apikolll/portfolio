@@ -1,0 +1,38 @@
+/* White with "difference" gives the exact inverse of the colour underneath. */
+.cursor {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.cursor::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: #fff;
+  transition: scale 0.2s ease-out;
+}
+
+.cursor[data-large="true"]::before {
+  scale: 2.2;
+}
+
+:global(html[data-cursor]) .cursor {
+  visibility: visible;
+}
+
+:global(html[data-cursor]),
+:global(html[data-cursor] *) {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor::before {
+    transition: none;
+  }
+}

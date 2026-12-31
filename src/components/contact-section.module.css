@@ -1,0 +1,81 @@
+.contact {
+  position: relative;
+}
+
+.sky {
+  --horizon: 0.72;
+  --glow: 0.28;
+  --flutes: 40;
+  --veil: 1;
+  --lag: -0.35;
+  position: relative;
+  isolation: isolate;
+  height: clamp(640px, 100svh, 960px);
+}
+
+/* The lift keeps the tail of a Q above the shore. Without it, Q reads as O. */
+.email {
+  --lift: 0.1em;
+  --travel: 1em;
+  position: absolute;
+  bottom: calc(2.1% / (var(--horizon) - 0.008) + var(--lift));
+  left: var(--gutter);
+  font-size: calc((100cqi - 2 * var(--gutter)) / (var(--letters) * 0.427));
+  line-height: 0.807;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.email:focus-visible {
+  outline-color: var(--ink);
+}
+
+.row {
+  position: absolute;
+  inset: auto var(--gutter) clamp(20px, 3.6svh, 36px);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.row > p {
+  flex: 1;
+  font-size: 1.5rem;
+  line-height: 2.125rem;
+}
+
+.links {
+  display: flex;
+  gap: 32px;
+}
+
+@container (max-width: 999px) {
+  .sky {
+    --horizon: 0.8;
+    --glow: 0.26;
+    --flutes: 14;
+    height: 460px;
+  }
+
+  .email {
+    --lift: calc(0.1em + 4px);
+    --travel: 0.5em;
+  }
+
+  .row {
+    position: static;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    padding: 0 var(--gutter) 48px;
+  }
+
+  .row > p {
+    flex-basis: 100%;
+  }
+
+  .links {
+    order: 1;
+  }
+}

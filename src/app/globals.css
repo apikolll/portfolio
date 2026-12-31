@@ -1,0 +1,150 @@
+:root {
+  --ink: #110a11;
+  --pale: #f6ebe6;
+  --mist: #c9afb6;
+  --dusk: #432a3b;
+  --plum: #2a1726;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--pale);
+  font: 400 1.125rem/1.75rem var(--font-text), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A size container, so cqi units ignore the scrollbar. The cursor stays outside
+   it, because containment can break fixed positioning. */
+.page {
+  container-type: inline-size;
+}
+
+.page > * {
+  --gutter: max(clamp(20px, 3.9cqi, 56px), (100cqi - 1760px) / 2);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pale);
+  outline-offset: 4px;
+}
+
+/* Only the skip link focuses it. A ring around the whole page says nothing. */
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--pale);
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  padding: 12px 20px;
+  background: var(--pale);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  background: var(--pale);
+  color: var(--ink);
+  font: 700 1.125rem/1.75rem var(--font-text), sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The narrow, heavy cut of Bricolage Grotesque, a file with one fixed style. */
+.display,
+.heading {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  /* Exact letter widths, so lines sized to fit do not run over on small screens. */
+  text-rendering: geometricPrecision;
+}
+
+.heading {
+  font-size: clamp(4rem, 7.25cqi, 8rem);
+  line-height: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
