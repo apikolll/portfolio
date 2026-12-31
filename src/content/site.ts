@@ -41,7 +41,7 @@ export const projects: Project[] = [
     slug: "cult-creative-platform",
     title: "Cult Creative platform",
     company: "Cult Creative",
-    period: "2024",
+    period: "2024 to 2025",
     surface: { shader: "material", kind: 5 },
     problem:
       "Creators, brands and the Cult Creative team ran campaigns across WhatsApp chats and spreadsheets, so work was hard to find and hard to follow.",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     result:
       "Creators find campaigns, get drafts approved and get paid in one place. It has grown to 4,000+ active creators and 150+ registered brands.",
     role: "Project lead at NEXEA, with Cult Creative as the client.",
-    stack: ["React", "PostgreSQL", "Prisma", "Socket.IO"],
+    stack: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Socket.IO", "RabbitMQ"],
     details: [
       "Creators browse campaigns from different brands and pitch for the ones they want.",
       "They submit draft videos for approval, post the final version on social media, and are paid on a set deadline after posting.",
@@ -105,10 +105,10 @@ export const projects: Project[] = [
     surface: { shader: "material", kind: 2 },
     problem: "The campaigns team put together analytics reports by hand after campaigns ended.",
     decision:
-      "I built Cipta, an internal AI agent that generates the post-campaign report automatically.",
+      "I built Cipta, an internal AI agent that learns about a campaign and its data, then generates the campaign analytics automatically.",
     result: "Cipta’s reports replaced the manual reporting work.",
     role: "Built the agent.",
-    stack: ["LangChain.js", "LangGraph", "Node.js"],
+    stack: ["LangChain.js", "LangGraph", "Gemini", "Node.js"],
     details: [],
   },
   {
@@ -179,7 +179,7 @@ export const skills = [
   {
     name: "Services",
     about: "Queues, workers and AI agents that take on the slow work.",
-    tools: "BullMQ, LangGraph, Claude API",
+    tools: "BullMQ, LangGraph, Gemini",
   },
   {
     name: "Data",
