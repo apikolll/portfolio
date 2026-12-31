@@ -56,6 +56,7 @@ export const projects: Project[] = [
       "They submit draft videos for approval, post the final version on social media, and are paid on a set deadline after posting.",
       "The platform took ten months to build and was in beta by November 2024.",
       "I joined Cult Creative as Tech Lead in 2026, and the mobile app runs on the same backend.",
+      "I set up its deployment on Google Cloud: Docker containers on Compute Engine behind a load balancer with SSL, media in Cloud Storage, a Google Cloud database, and firewalls. GitHub Actions builds and deploys new versions.",
       "Background jobs first ran on RabbitMQ. I’m now moving them to BullMQ and Redis, with invoicing and video compression already moved.",
     ],
   },
@@ -189,8 +190,8 @@ export const skills = [
   },
   {
     name: "Platform",
-    about: "Deployments, and browser tests that catch problems early.",
-    tools: "Google Cloud, Docker, Playwright",
+    about: "Containers on Google Cloud behind load balancers and firewalls, and browser tests that catch problems early.",
+    tools: "Compute Engine, Docker, GitHub Actions, Playwright",
   },
 ];
 
@@ -198,6 +199,7 @@ export const about = {
   lead: "I’ve spent more than three years building and shipping web, mobile and backend products. I led the first Cult Creative platform while the company was a client at NEXEA. Today I’m its Tech Lead, and I led the launch of its mobile app.",
   paragraphs: [
     "Leading is part of the job too. I’ve run sprint planning, handled technical hiring, reviewed code and mentored junior developers one to one.",
+    "I also set up the deployment for most of the apps I work on, running them in Docker on Google Cloud.",
     "I studied software engineering at Universiti Malaysia Pahang, and I’m based in Kuala Lumpur.",
   ],
   // Put a 4:5 photo in /public and set this to "/portrait.jpg".

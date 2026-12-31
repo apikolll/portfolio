@@ -396,3 +396,12 @@ for (const path of ["/", ...projects.map(({ slug }) => `/work/${slug}`)]) {
     expect(violations.map(({ id, nodes }) => [id, nodes.map((node) => node.html)])).toEqual([]);
   });
 }
+
+test("About paragraphs line up in one column", async ({ page }) => {
+  await page.goto("/");
+  const lefts = await page
+    .locator("#about p")
+    .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().left)));
+  expect(lefts.length).toBeGreaterThan(1);
+  expect(new Set(lefts).size).toBe(1);
+});

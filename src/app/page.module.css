@@ -159,8 +159,12 @@
   column-gap: 32px;
 }
 
+.noPortrait p {
+  grid-column: -2; /* the last column, however many paragraphs there are */
+}
+
 .noPortrait h2 {
-  grid-row: 1 / span 3;
+  grid-row: 1;
 }
 
 .lead {
