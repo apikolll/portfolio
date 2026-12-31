@@ -55,27 +55,28 @@ export const projects: Project[] = [
       "Creators browse campaigns from different brands and pitch for the ones they want.",
       "They submit draft videos for approval, post the final version on social media, and are paid on a set deadline after posting.",
       "The platform took ten months to build and was in beta by November 2024.",
-      "I joined Cult Creative as Tech Lead in 2026, and the mobile app runs on the same backend.",
+      "I joined Cult Creative as Tech Lead in 2026, and Cult App, its mobile app, runs on the same backend.",
       "I set up its deployment on Google Cloud: Docker containers on Compute Engine behind a load balancer with SSL, media in Cloud Storage, a Google Cloud database, and firewalls. GitHub Actions builds and deploys new versions.",
       "Background jobs first ran on RabbitMQ. I’m now moving them to BullMQ and Redis, with invoicing and video compression already moved.",
     ],
   },
   {
-    slug: "creator-mobile-app",
-    title: "Creator mobile app",
+    slug: "cult-app",
+    title: "Cult App",
     company: "Cult Creative",
     period: "2026",
     surface: { shader: "copper" },
     problem:
-      "Cult Creative connects creators with brands. Creators needed to find campaigns and submit their work from a phone.",
+      "Creators only found out something needed their attention if they logged in to the web app and checked. Connecting social media accounts there was hard, and the overall experience needed work.",
     decision:
-      "I led a new React Native app from start to launch, running on the same backend as the web platform.",
+      "We tested a prototype with real creators before building the app, and refined the design from their feedback. I then chose the tech stack, from the framework to the design and animation libraries.",
     result:
-      "The app launched on iOS and Android in October 2026.",
+      "Cult App launched in October 2026. By December it had 654 downloads on iOS and about 40 on Android.",
     role: "Tech lead, from development through launch.",
-    stack: ["React Native", "Expo"],
+    stack: ["React Native", "Expo", "NativeWind", "Reanimated"],
     details: [
-      "The app covers multi-step onboarding, campaign discovery, media kits, submissions and push notifications.",
+      "Push notifications tell creators when they need to act, so they no longer have to keep checking the web app.",
+      "The app covers multi-step onboarding, campaign discovery, media kits and submissions.",
       "One backend handles both kinds of sign-in: sessions on the web, and rotating JWT tokens on mobile.",
       "Instagram and Facebook sign-in use signed, single-use requests, and a scheduled worker keeps creators’ Instagram numbers current without hitting API limits.",
       "Playwright tests cover sign-in and the creator campaign flow, which cut manual testing before each release.",
@@ -196,7 +197,7 @@ export const skills = [
 ];
 
 export const about = {
-  lead: "I’ve spent more than three years building and shipping web, mobile and backend products. I led the first Cult Creative platform while the company was a client at NEXEA. Today I’m its Tech Lead, and I led the launch of its mobile app.",
+  lead: "I’ve spent more than three years building and shipping web, mobile and backend products. I led the first Cult Creative platform while the company was a client at NEXEA. Today I’m its Tech Lead, and I led the launch of its mobile app, Cult App.",
   paragraphs: [
     "Leading is part of the job too. I’ve run sprint planning, handled technical hiring, reviewed code and mentored junior developers one to one.",
     "I also set up the deployment for most of the apps I work on, running them in Docker on Google Cloud.",
