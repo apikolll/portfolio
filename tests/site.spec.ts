@@ -420,3 +420,43 @@ test("every row of projects fills the page width", async ({ page }) => {
   expect(gaps.length).toBeGreaterThan(1);
   for (const gap of gaps) expect(gap).toBeLessThan(1);
 });
+
+const film = projects.find((project) => project.film)!;
+const filmTime = (page: Page) => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime);
+
+test("a project film loads when reached, plays, and pauses", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+  await page.goto(`/work/${film.slug}`);
+  await expect(heroCanvas(page)).toHaveAttribute("data-ready", "true");
+  const video = page.locator("video");
+  if (await video.evaluate((element) => element.getBoundingClientRect().top > innerHeight)) {
+    expect(requests).not.toContain(film.film!.src);
+  }
+
+  await video.scrollIntoViewIfNeeded();
+  await expect.poll(() => filmTime(page)).toBeGreaterThan(0.2);
+  await page.getByRole("button", { name: "Pause the video" }).click();
+  await expect(video).toHaveJSProperty("paused", true);
+  await page.getByRole("button", { name: "Play the video" }).click();
+  await expect(video).toHaveJSProperty("paused", false);
+
+  // The pause button in the menu stops it too, and scrolling away does the same.
+  await page.getByRole("button", { name: "Pause the background" }).click();
+  await expect(video).toHaveJSProperty("paused", true);
+  await page.getByRole("button", { name: "Play the background" }).click();
+  await video.scrollIntoViewIfNeeded();
+  await expect(video).toHaveJSProperty("paused", false);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect(video).toHaveJSProperty("paused", true);
+});
+
+test("a project film stays still with reduced motion until played", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`/work/${film.slug}`);
+  await page.locator("video").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1000);
+  expect(await filmTime(page)).toBe(0);
+  await page.getByRole("button", { name: "Play the video" }).click();
+  await expect.poll(() => filmTime(page)).toBeGreaterThan(0.2);
+});

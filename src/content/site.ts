@@ -33,6 +33,8 @@ export type Project = {
   stack: string[];
   /** Shown only on the project's own page. */
   details: string[];
+  /** A short silent loop for the project's own page. Keep the files in /public/films. */
+  film?: { src: string; poster: string; label: string; caption: string };
 };
 
 // Shown in this order, with a row for each company. Keep each company together, four at most.
@@ -59,6 +61,14 @@ export const projects: Project[] = [
       "I set up its deployment on Google Cloud: Docker containers on Compute Engine behind a load balancer with SSL, media in Cloud Storage, a Google Cloud database, and firewalls. GitHub Actions builds and deploys new versions.",
       "Background jobs first ran on RabbitMQ. I’m now moving them to BullMQ and Redis, with invoicing and video compression already moved.",
     ],
+    film: {
+      src: "/films/cult-creative-platform.mp4",
+      poster: "/films/cult-creative-platform.webp",
+      label:
+        "Animation of one campaign: scattered messages and a spreadsheet become a campaign, a creator pitches for it, the video is approved and the payment arrives.",
+      caption:
+        "One campaign, from scattered messages to getting paid. The screens are redrawn, and the names and amounts are made up.",
+    },
   },
   {
     slug: "cult-app",

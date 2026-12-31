@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Film } from "@/components/film";
 import { SiteHeader } from "@/components/site-header";
 import { Surface } from "@/components/surface/surface";
 import { projects } from "@/content/site";
@@ -33,6 +34,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <SiteHeader />
         <h1 className={`display ${styles.title}`}>{project.title}</h1>
       </div>
+      {project.film && <Film {...project.film} />}
       <div className={styles.body}>
         <dl className={styles.facts}>
           <div>

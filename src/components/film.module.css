@@ -1,0 +1,49 @@
+.film {
+  margin: 0;
+  padding: 56px var(--gutter) 0;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b090a;
+}
+
+.film figcaption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 12px;
+  color: var(--mist);
+}
+
+.film figcaption span {
+  max-width: 680px;
+  padding-top: 8px;
+}
+
+.film button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pale);
+  cursor: pointer;
+}
+
+.film svg {
+  fill: currentColor;
+}
+
+@container (max-width: 999px) {
+  .film {
+    padding-top: 32px;
+  }
+}
