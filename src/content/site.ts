@@ -50,12 +50,13 @@ export const projects: Project[] = [
     result:
       "Creators find campaigns, get drafts approved and get paid in one place. It has grown to 4,000+ active creators and 150+ registered brands.",
     role: "Project lead at NEXEA, with Cult Creative as the client.",
-    stack: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Socket.IO", "RabbitMQ"],
+    stack: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "Socket.IO", "BullMQ", "Redis"],
     details: [
       "Creators browse campaigns from different brands and pitch for the ones they want.",
       "They submit draft videos for approval, post the final version on social media, and are paid on a set deadline after posting.",
       "The platform took ten months to build and was in beta by November 2024.",
       "I joined Cult Creative as Tech Lead in 2026, and the mobile app runs on the same backend.",
+      "Background jobs first ran on RabbitMQ. I’m now moving them to BullMQ and Redis, with invoicing and video compression already moved.",
     ],
   },
   {
