@@ -95,12 +95,12 @@ export const projects: Project[] = [
       "Playwright tests cover sign-in and the creator campaign flow, which cut manual testing before each release.",
     ],
     film: {
-      src: "/films/cult-app.mp4",
-      poster: "/films/cult-app.webp",
+      src: "/films/cult-app-2.mp4",
+      poster: "/films/cult-app-2.webp",
       label:
-        "Animation of Cult App on a phone: a notification wakes the phone and says the creator is in for a campaign, she signs the agreement with her finger, the app’s screens lift out of the phone and line up side by side, she connects Instagram and her media kit fills with numbers, and a last notification says she has been paid.",
+        "Animation of Cult App on a phone: a notification wakes the phone and says the creator is in for a campaign, she signs the agreement with her finger, the app’s screens lift out of the phone and line up side by side, she scrolls through the campaigns and saves one, she connects Instagram and her media kit fills with numbers, and a last notification says she has been paid.",
       caption:
-        "The app tells creators when something needs them, from signing an agreement to getting paid. The screens are redrawn, and the names and numbers are made up.",
+        "The app tells creators when something needs them, from signing an agreement to getting paid, and lets them find their next campaign. The screens are redrawn, and the names and numbers are made up.",
     },
   },
   {
