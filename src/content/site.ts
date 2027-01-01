@@ -65,10 +65,10 @@ export const projects: Project[] = [
       "Background jobs first ran on RabbitMQ. I’m now moving them to BullMQ and Redis, with invoicing and video compression already moved.",
     ],
     film: {
-      src: "/films/cult-creative-platform.mp4",
+      src: "/films/cult-creative-platform-2.mp4",
       poster: "/films/cult-creative-platform.webp",
       label:
-        "Animation of one campaign: scattered messages and a spreadsheet become a campaign, a creator pitches for it, the video is approved and the payment arrives.",
+        "Animation of one campaign: scattered messages and a spreadsheet become a page of campaigns, a creator scrolls through it, opens one and pitches for it, the video is approved and the payment arrives.",
       caption:
         "One campaign, from scattered messages to getting paid. The screens are redrawn, and the names and amounts are made up.",
     },
