@@ -29,6 +29,14 @@ Add the address you use, without `http://` or the port, to `.env.local`:
 
 Without it Next.js blocks that address, and the page shows only a still gradient.
 
+## Publish to afiqnrzm.com
+
+    ./deploy.sh
+
+Builds the site, starts the new version and checks that it answers, going back to
+the previous version if it does not. The site runs as the user service
+`afiqnrzm-site` on 127.0.0.1:3200, and `afiqnrzm-tunnel` connects it to Cloudflare.
+
 ## Run it on your own server
 
     NEXT_PUBLIC_SITE_URL=https://your-domain npm run build
