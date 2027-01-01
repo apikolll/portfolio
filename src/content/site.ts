@@ -113,12 +113,12 @@ export const projects: Project[] = [
       "The queue workers run on Google Cloud with Docker and PM2.",
     ],
     film: {
-      src: "/films/resumable-uploads.mp4",
-      poster: "/films/resumable-uploads.webp",
+      src: "/films/resumable-uploads-3d.mp4",
+      poster: "/films/resumable-uploads-3d.webp",
       label:
-        "Animation of one upload: a video splits into blocks that fly from a phone to Google Cloud, the signal cuts out at 62%, the creator taps Resume Upload, and the remaining blocks follow until the upload is complete.",
+        "Animation of one upload: a video breaks into hundreds of pieces that stream along a ribbon of light. At 62% the signal drops, the light goes out and the pieces hang still. The creator taps Resume Upload, the light returns, and the pieces carry on until the video is whole again.",
       caption:
-        "The connection drops at 62%, and the upload carries on from there instead of starting again. The screens are redrawn and simplified, and the names are made up.",
+        "Each video is sent in pieces. When the connection drops at 62%, the pieces already sent are safe, and the upload carries on from there instead of starting again. An artistic take, with made-up names.",
     },
   },
   {
