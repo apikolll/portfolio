@@ -112,6 +112,14 @@ export const projects: Project[] = [
       "Progress updates arrive in real time. If the connection drops, the app reconnects and catches up, so the status people see stays accurate.",
       "The queue workers run on Google Cloud with Docker and PM2.",
     ],
+    film: {
+      src: "/films/resumable-uploads.mp4",
+      poster: "/films/resumable-uploads.webp",
+      label:
+        "Animation of one upload: a video splits into blocks that fly from a phone to Google Cloud, the signal cuts out at 62%, the creator taps Resume Upload, and the remaining blocks follow until the upload is complete.",
+      caption:
+        "The connection drops at 62%, and the upload carries on from there instead of starting again. The screens are redrawn and simplified, and the names are made up.",
+    },
   },
   {
     slug: "cipta-ai-agent",
