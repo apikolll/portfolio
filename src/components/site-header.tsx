@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { Logo } from "./logo";
 import { SectionLink } from "./section-link";
 import { MotionToggle } from "./surface/motion-toggle";
 import styles from "./site-header.module.css";
@@ -7,8 +8,8 @@ import styles from "./site-header.module.css";
 export function SiteHeader() {
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.name}>
-        {site.name}
+      <Link href="/" className={styles.logo} aria-label={`${site.name}, home`}>
+        <Logo />
       </Link>
       <nav aria-label="Main">
         <ul className={styles.links}>

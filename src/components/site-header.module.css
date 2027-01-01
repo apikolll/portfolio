@@ -9,13 +9,15 @@
   padding: 0 var(--gutter);
 }
 
-.name {
+.logo {
   margin-right: auto;
   padding: 8px 0;
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 700;
-  text-decoration: none;
+}
+
+.logo svg {
+  display: block;
+  width: auto;
+  height: 28px;
 }
 
 .links {
