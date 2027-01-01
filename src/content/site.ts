@@ -4,6 +4,9 @@
 export const site = {
   name: "Afiq",
   fullName: "Afiq Danial bin Noorazam",
+  // Browser tab, search results and shared links. Project pages show "Project, tabName".
+  tabName: "Afiq Danial",
+  tabTitle: "Afiq Danial, software engineer",
   role: "Senior software engineer",
   intro:
     "I’m Afiq, Tech Lead at Cult Creative in Kuala Lumpur. I build web, mobile and backend products in TypeScript. Write to me about a role or a contract project.",

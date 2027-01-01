@@ -19,11 +19,11 @@ const text = Sofia_Sans({ subsets: ["latin"], variable: "--font-text" });
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: `${site.fullName}, ${site.role.toLowerCase()}`,
-    template: `%s, ${site.fullName}`,
+    default: site.tabTitle,
+    template: `%s, ${site.tabName}`,
   },
   description: site.description,
-  openGraph: { type: "website", siteName: site.fullName },
+  openGraph: { type: "website", siteName: site.tabName },
 };
 
 export const viewport: Viewport = { themeColor: "#110a11", colorScheme: "dark" };
